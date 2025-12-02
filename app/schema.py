@@ -1,7 +1,9 @@
 import datetime
 from typing import Literal
-
+import uuid
 from pydantic import BaseModel
+
+
 
 class IdResponse(BaseModel):
     id: int
@@ -37,3 +39,19 @@ class SearchTodoResponse(BaseModel):
 
 class DeleteTodoResponse(SuccessResponse):
     pass
+
+class BaseUserRequest(BaseModel):
+    name: str
+    password: str
+
+class CreateUserRequest(BaseUserRequest):
+    pass
+
+class CreateUserResponse(IdResponse):
+    pass
+
+class LoginRequest(BaseUserRequest):
+    pass
+
+class LoginResponse(BaseModel):
+    token: uuid.UUID
